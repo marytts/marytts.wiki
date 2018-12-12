@@ -1,78 +1,67 @@
 # Working on MaryTTS 6.X in Eclipse #
 
-These explanations are, for now, **only available** for the [design\_data\_types](https://github.com/seblemaguer/marytts/tree/design_data_types) branch
-
 ## Preliminaries ##
 
-The easiest and therefore recommended way to debug or develop MaryTTS is using [Eclipse IDE for Java developers](http://eclipse.org).
-We have tested with Eclipse **Mars**.
-Older versions will **probably not** work as advertised.
+The following has been tested on [Eclipse IDE for Java developers, release 2018-09](https://www.eclipse.org/downloads/packages/release/2018-09/r/eclipse-ide-java-developers).
 
-To use MaryTTS with eclipse, it is necessary to install few plugins : [gradle (STS)](https://marketplace.eclipse.org/content/gradle-sts-integration-eclipse), [Groovy-Eclipse](https://github.com/groovy/groovy-eclipse/wiki) (Groovy Integration) (which is also available as part of [GGTS](https://marketplace.eclipse.org/content/groovygrails-tool-suite-ggts-eclipse)) and [EGit](https://marketplace.eclipse.org/content/egit-git-team-provider). This last one is only necessary for a direct integration with Git.
+### Clone the MaryTTS source code repository
 
-You can use the drag and drop facility process proposed on the previous pages or they are available throught the marketplace (**Help** > **Eclipse Marketplace...**).
+Using your favorite [Git](https://git-scm.com/) tool, *clone* the MaryTTS source code repository from <https://github.com/marytts/marytts>.
+
+### Generate Eclipse project metadata
+
+Using your favorite text editor, edit the file `build.gradle` and append the folling lines at the end:
+```groovy
+allprojects{
+    apply plugin: 'eclipse'
+}
+```
+
+Then, run the following command in a terminal:
+
+```
+$ ./gradlew eclipse
+```
+On Windows, run
+```
+> gradlew eclipse
+```
 
 ## Importing MaryTTS ##
 
-### Alternative: Clone, then Import ###
+1. Start **Eclipse Java**, and select the menu command **File > Import...**
 
-Sometimes it just works better to have independent control over the cloning process.
-You could use any tool you want to clone the MaryTTS source code repository from GitHub.
+1. Select **General > Existing Projects into Workspace**
 
-If you prefer to do it in Eclipse, here's how:
+    ![](Eclipse_Import.png)
 
-#### Clone with EGit ####
+1. In the next window, **Browse...** to the directory containing your MaryTTS source code clone, and be sure to activate the checkmark on **Options > Search for nested projects**.
 
-**THIS SECTION IS NOT VALID FOR NOW**
+    ![](Eclipse_Import_Projects.png)
 
-1. Choose **File** > **Import...**
-
-2. Expand **Git** and select **Projects from Git**, then click **Next**
-
-3. Select **Clone URI**, then click **Next**
-
-4. Enter the URI `https://github.com/marytts/marytts.git`, then click **Next**
-
-5. Select the branch `master`, then click **Next**
-
-6. Choose a local directory to contain your new cloned repository, then click **Next**
-
-7. Select **Use the New Project wizard**, then click **Finish**
-
-8. Cancel the following dialog
-
-After the git repository has been cloned,
-
-#### Import with gradle (STS) ####
-
-1. Choose **File** > **Import...**
-2. Expand **Gradle (STS)** and select **Gradle (STS) Project**, then click **Next**
-3. Choose the local directory containing your new cloned repository, then click **Build Model**
-4. Click **Select All**, however you should deselect *marytts-builder* and *marytts-transcription*
-5. Finally click on finish
+1. Click **Finish**. 
 
 ## Running and/or debugging the MaryTTS Server ##
 
-
 1. Choose **Run** > **Run Configurations...** (or **Run** > **Debug Configurations**)
 
-2. Select **Java Application** and click the little **New** button
+1. Select **Java Application** and click the little **New** button
 
-3. Set the **Name** to "Mary"
+1. Set the **Name** to "Mary"
 
-4. In the **Main** tab, set the **Project** to `marytts`
+1. In the **Main** tab, set the **Project** to `marytts`
 
-5. Set the **Main class** to `marytts.server.Mary`
+1. Set the **Main class** to `marytts.server.Mary`
 
-6. In the **Arguments** tab, enter the following into the **VM arguments** field:
+1. In the **Arguments** tab, enter the following into the **VM arguments** field:
 
 		-ea -Xmx1g -Dlog4j.logger.marytts=DEBUG,stderr -Dmary.base="${workspace_loc:marytts}/build"
 
-7. In the **Classpath** tab, select **User Entries**, then click **Add Projects...** and select all the projects, then click **OK**.
+1. In the **Classpath** tab, select **User Entries**, then click **Add Projects...** and select all the projects, then click **OK**.
 
-   If you would like to add some other *installed* voice (see [below](#running-or-debugging-the-voice-installer)), click **Add JARs...** and select the corresponding voice jar file. If that voice has another locale than English, be sure to also click **Add Projects...** and select the corresponding language component.
-   E.g., to debug MaryTTS with the German `bits1` HSMM voice (version 5.1.2) *installed*, add the `voice-bits1-hsmm-5.1.2.jar` JAR file and the `marytts-lang-de` project.
+   If you would like to add some other *installed* voice, click **Add JARs...** and select the corresponding voice jar file. If that voice has another locale than English, be sure to also click **Add Projects...** and select the corresponding language component.
+   E.g., to debug MaryTTS with the German `bits1` HSMM voice (version 5.2) *installed*, add the `voice-bits1-hsmm-5.2.jar` JAR file and the `marytts-lang-de` project.
 
-8. Click **Apply**, then click **Run** (or **Debug**)
+1. Click **Apply**, then click **Run** (or **Debug**)
 
-Navigate to http://localhost:59125/ in your web browser and as you interact with the MaryTTS server, note the `DEBUG` level output in your Eclipse console.
+Navigate to <http://localhost:59125/> in your web browser and as you interact with the MaryTTS server, note the `DEBUG` level output in your Eclipse console.
